@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportLive - Eksploro Sportet</title>
+    
+    <style>
+        :root {
+            --primary: #27ae60;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --futboll-color: #2ecc71;
+            --vrapim-color: #e67e22;
+            --fitness-color: #9b59b6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f0f2f5; color: var(--dark); line-height: 1.6; }
+
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 1rem 5%;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo span { color: var(--primary); }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1350&q=80');
+            height: 30vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .activities { padding: 40px 5%; text-align: center; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 12px 20px rgba(0,0,0,0.2); }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
+        .card h3 { margin: 15px 0 5px; }
+
+        /* MODAL STYLING */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px; top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #888;
+        }
+        .close-btn:hover { color: red; }
+
+        .info-list { list-style: none; margin-top: 20px; }
+        .info-list li {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        .info-list li span { font-weight: bold; color: var(--primary); }
+
+        footer { background: var(--dark); color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h1>Sport<span>Live</span></h1></div>
+    </header>
+
+    <section class="hero">
+        <h1>Zgjidh Aktivitetin Tënd</h1>
+        <p>Kliko mbi kartat për të parë detajet dhe programet.</p>
+    </section>
+
+    <section class="activities">
+        <div class="grid">
+            <div class="card" onclick="hapModal('modalFutboll')">
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Futboll">
+               
+                <h3>Futboll</h3>
+                <p>Oraret e fushave dhe ekipet.</p>
+            </div>
+
+            <div class="card" onclick="hapModal('modalVrapim')">
+                <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=600&q=80" alt="Vrapim" onerror="this.src='https://via.placeholder.com/600x400?text=Vrapim+SportLive'">
+                <h3>Vrapim</h3>
+                <p>Itineraret dhe maratonat.</p>
+            </div>
+
+            <div class="card" onclick="hapModal('modalFitness')">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80" alt="Fitness">
+                <h3>Fitness & Joga</h3>
+                <p>Lista e ushtrimeve ditore.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="modalFutboll" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="mbyllModal('modalFutboll')">&times;</span>
+            <h2 style="color: var(--futboll-color)">Programi i Futbollit</h2>
+            <ul class="info-list">
+                <li>E Hënë - E Premte <span>18:00 - 22:00</span></li>
+                <li>E Shtunë (Kampionat) <span>10:00 - 16:00</span></li>
+                <li>Fusha 1 (Kalçeto) <span>E lirë</span></li>
+                <li>Trajner personal <span>Në dispozicion</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="modalVrapim" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="mbyllModal('modalVrapim')">&times;</span>
+            <h2 style="color: var(--vrapim-color)">Itineraret e Vrapimit</h2>
+            <ul class="info-list">
+                <li>Vrapim te Liqeni <span>5 KM</span></li>
+                <li>Vrapim nga Parku <span>3 KM</span></li>
+                <li>Takimi i grupit <span>06:30 AM</span></li>
+                <li>Niveli i vështirësisë <span>Mesatar</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="modalFitness" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="mbyllModal('modalFitness')">&times;</span>
+            <h2 style="color: var(--fitness-color)">Ushtrimet Ditore</h2>
+            <ul class="info-list">
+                <li>Pompa (Push-ups) <span>3 x 15</span></li>
+                <li>Squats (Këmbët) <span>3 x 20</span></li>
+                <li>Plank (Barku) <span>1 Minutë</span></li>
+                <li>Joga / Stretching <span>10 Minuta</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SportLive - </p>
+    </footer>
+
+    <script>
+        function hapModal(id) {
+            document.getElementById(id).style.display = "block";
+        }
+
+        function mbyllModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // Mbyll dritaren nese klikon jashte saj
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
